@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --deep-sky-blue: #00b9ff;
+    --facebook-color: #1b74e4;
+    --grey-100: #f5f5f5;
+    --grey-200: #eee;
+    --grey-300: #e5e5e5;
+    --grey-400: #e1e1e1;
+    --grey-500: #ccc;
+    --grey-600: #a3a3a3;
+    --grey-700: #767676;
+    --grey-800: #252525;
+    --mystack-color: #0091ea;
+    --primary-100: #e6f0fa;
+    --primary-200: #a4c6e8;
+    --primary-500: #0069d0;
+    --primary-600: #0080ff;
+    --primary-700: #0060ff;
+    --primary-buttontext: #fff;
+
+}
+
+body,
+html {
+    height: 100vh;
+    width: 100%;
+    background-color: rgb(33, 2, 126);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 50px;
+}
+
+.table-display img {
+    width: 100%;
+}
+
+.flop-cards-container {
+
+    position: relative;
+}
+
+.flop-cards {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+    position: absolute;
+    bottom: 160px;
+    left: 230px;
+}
+
+.card-back {
+    cursor: pointer;
+    width: 35px;
+    height: 50px;
+    background-color: darkred;
+    border-radius: 10px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Simple dot pattern overlay */
+.card-back::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    /* this is what creates the dots */
+    background-size: 10px 10px;
+    /* the gradient you see above is now repeated every 10 pixels
+  So you get a grid of small white dots spaced out evenly */
+    opacity: 0.3;
+}
+
+.card-back:hover {
+    border: 2px solid var(--primary-500);
+}
+
+.player-cards {
+    position: relative;
+}
+
+.card-backs {
+    display: flex;
+    gap: 5px;
+}
+
+.player-card {
+    padding: 10px;
+    cursor: pointer;
+    position: absolute;
+    background: transparent;
+    border-radius: 8px;
+    color: white;
+    font-family: "poppins";
+    font-weight: bold;
+}
+
+.player-card:hover {
+    background: var(--grey-200);
+    color: black;
+}
+
+.player-card p {
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.player-card-1 {
+    bottom: 60px;
+    left: 360px;
+}
+
+.player-card-2 {
+    bottom: 60px;
+    left: 220px;
+}
+
+.player-card-4 {
+    bottom: 250px;
+    left: 220px;
+}
+
+.player-card-5 {
+    bottom: 250px;
+    left: 360px;
+}
+
+.player-card-3 {
+    bottom: 160px;
+    left: 95px;
+}
+
+.player-card-6 {
+    bottom: 160px;
+    left: 475px;
+}
+
+.reset-btn {
+    position: absolute;
+    top: 5px;          /* position it */
+    right: 5px;        /* in top-right corner */
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: lightblue;
+    background: rgba(0,0,0,0.6);
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+    cursor: pointer;
+
+    opacity: 0;             /* start hidden */
+    pointer-events: none;   /* not clickable until hover */
+    transition: opacity 0.2s ease;
+}
+
+.player-card:hover .reset-btn {
+    opacity: 1;             /* fade in */
+    pointer-events: auto;   /* clickable now */
+}
+
+/* Highlighted player card slot */
+.player-slot.highlighted {
+    border: 2px solid var(--primary-500);
+    box-shadow: 0 0 8px var(--primary-500);
+    border-radius: 8px;
+}
+
+/* Highlighted sidebar card */
+.sidebar .highlighted {
+    transform: scale(1.05);
+    border: 2px solid var(--primary-500);
+    box-shadow: 0 0 8px var(--primary-500);
+    border-radius: 6px;
+}
+
+/* Highlighted table/flop card */
+.flop-cards .player-slot.highlighted {
+    border: 2px solid var(--primary-500);
+    box-shadow: 0 0 8px var(--primary-500);
+    border-radius: 8px;
+}
+
+
+
+
+
+.percentages-and-reset {
+    font-family: "lato";
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.percentages {
+    background-color: var(--grey-100);
+    padding: 5px;
+
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.player p {
+    width: 160px;
+    text-align: center;
+    padding: 10px 30px;
+    font-size: 30px;
+}
+
+.player p:nth-child(1) {
+    color: rgb(4, 197, 4);
+    border-bottom: 1px solid rgb(4, 197, 4);
+}
+
+.player p:nth-child(2) {
+    color: red;
+    border-bottom: 1px solid red;
+}
+
+.percentage {
+    font-size: 30px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.percentage p:nth-child(2) {
+    font-size: 20px;
+}
+
+.reset {
+    font-size: 20px;
+    border-radius: 15px;
+    font-weight: 600;
+    background: var(--primary-500);
+    text-align: center;
+    padding-block: 15px;
+    color: white;
+    cursor: pointer;
+}
+
+.poker-probability {
+    font-size: 15px;
+    padding: 7px;
+    background-color: var(--grey-100);
+    width: 350px;
+    font-family: "poppins";
+
+}
+
+.rank-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+
+.stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.stat p:nth-child(2) {
+    margin-right: 30px;
+}
+
+.sidebar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    justify-content: center;
+    padding: 10px;
+    max-height: 100vh;
+    overflow: hidden;
+    /* no scroll */
+    background: var(--grey-100);
+    border-radius: 5px;
+}
+
+.sidebar img {
+    width: 40px;
+    /* smaller size to fit all */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.sidebar img:hover {
+    transform: scale(1.2);
+    z-index: 10;
+    position: relative;
+}
+
+
+.out-combo {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+
+.highlighted {
+    outline: 2px solid var(--primary-500);
+    border-radius: 6px;
+}
+
+.out-hand-type {
+    display: flex;
+    justify-content: space-between; /* handType left, probability right */
+    padding: 4px 0;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  .hand-type {
+    font-weight: bold;
+  }
+  
+  .probability {
+    font-weight: normal;
+  }
